@@ -1,0 +1,32 @@
+{% extends "base/public.html" %}
+
+{% block title %}Serviços - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-script text-bordo text-center mb-12">Nossos Serviços</h1>
+    
+    {% for categoria in categorias %}
+    <div class="mb-12">
+        <h2 class="text-2xl font-semibold mb-6 text-bordo">{{ categoria.nome }}</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for servico in categoria.servicos.all %}
+            {% if servico.ativo %}
+            <div class="bg-white rounded-2xl p-6 shadow-sm border">
+                <h3 class="font-medium text-lg mb-2">{{ servico.nome }}</h3>
+                <p class="text-sm text-gray-600 mb-4">{{ servico.descricao|default:"Descrição em breve" }}</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-bordo font-bold text-lg">R$ {{ servico.preco }}</span>
+                    <span class="text-sm text-gray-500">{{ servico.duracao_minutos }} min</span>
+                </div>
+                {% if servico.is_placeholder %}
+                <p class="text-xs text-amber-600 mt-2">* Exemplo - ajustar no painel</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base/public.html" %}
+
+{% block title %}Agendar - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-script text-bordo text-center mb-8">Agende seu horário</h1>
+    
+    <div class="bg-white rounded-2xl shadow-lg p-8" x-data="{ step: 1 }">
+        <!-- Step 1: Serviços -->
+        <div x-show="step === 1">
+            <h2 class="text-xl font-semibold mb-4">1. Escolha os serviços</h2>
+            <div class="space-y-3">
+                {% for servico in servicos %}
+                <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-off-white cursor-pointer">
+                    <input type="checkbox" name="servicos" value="{{ servico.id }}" class="rounded text-bordo">
+                    <div class="flex-1">
+                        <p class="font-medium">{{ servico.nome }}</p>
+                        <p class="text-sm text-gray-500">{{ servico.duracao_minutos }} min • R$ {{ servico.preco }}</p>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+            <button @click="step = 2" class="mt-6 bg-bordo text-white px-6 py-3 rounded-full">Continuar</button>
+        </div>
+
+        <!-- Step 2: Profissional e horário (placeholder HTMX) -->
+        <div x-show="step === 2" x-cloak>
+            <h2 class="text-xl font-semibold mb-4">2. Profissional e horário</h2>
+            <p class="text-gray-600 mb-4">Selecione o profissional ou "qualquer disponível". Horários livres serão carregados via HTMX.</p>
+            <div id="horarios" hx-get="{% url 'core:agendar' %}" hx-trigger="load" class="text-center py-8 text-gray-500">
+                Carregando disponibilidade...
+            </div>
+            <div class="flex gap-4 mt-6">
+                <button @click="step = 1" class="px-6 py-3 border rounded-full">Voltar</button>
+                <button @click="step = 3" class="bg-bordo text-white px-6 py-3 rounded-full">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Dados -->
+        <div x-show="step === 3" x-cloak>
+            <h2 class="text-xl font-semibold mb-4">3. Seus dados</h2>
+            <form class="space-y-4">
+                <input type="text" placeholder="Nome completo" class="w-full border rounded-lg px-4 py-3">
+                <input type="tel" placeholder="WhatsApp" class="w-full border rounded-lg px-4 py-3">
+                <input type="email" placeholder="E-mail (opcional)" class="w-full border rounded-lg px-4 py-3">
+                <button type="submit" class="w-full bg-bordo text-white py-3 rounded-full font-medium">Confirmar agendamento</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
