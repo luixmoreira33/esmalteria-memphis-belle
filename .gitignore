@@ -1,0 +1,13 @@
+*.pyc
+__pycache__/
+*.pyo
+.env
+db.sqlite3
+media/
+staticfiles/
+*.log
+.DS_Store
+google-credentials.json
+client_secrets.json
+.idea/
+.vscode/
