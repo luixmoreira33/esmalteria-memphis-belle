@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Painel - {{ BUSINESS_NAME }}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordo: '#8B1E2D',
+                        'bordo-dark': '#6B1522',
+                        dourado: '#D4AF37',
+                        'off-white': '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-bordo text-white min-h-screen p-6">
+            <img src="/static/logo/logo-vertical.png" alt="Logo" class="h-16 mb-8 bg-white rounded p-1">
+            <nav class="space-y-2">
+                <a href="{% url 'painel:dashboard' %}" class="block py-2 px-4 rounded hover:bg-white/10">Dashboard</a>
+                <a href="{% url 'painel:agenda' %}" class="block py-2 px-4 rounded hover:bg-white/10">Agenda</a>
+                <a href="/admin/" class="block py-2 px-4 rounded hover:bg-white/10">Admin</a>
+            </nav>
+        </aside>
+        <div class="flex-1">
+            <header class="bg-white shadow-sm h-16 flex items-center justify-between px-6">
+                <h2 class="font-semibold">{{ BUSINESS_NAME }}</h2>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm">{{ user.username }}</span>
+                    <a href="{% url 'admin:logout' %}" class="text-sm text-bordo">Sair</a>
+                </div>
+            </header>
+            <main>
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

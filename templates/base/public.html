@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ BUSINESS_NAME }}{% endblock %}</title>
+    <meta name="description" content="Esmalteria Memphis Belle - Agende seu horário de manicure, pedicure, podologia e muito mais.">
+    <!-- Tailwind via CDN for development - replace with django-tailwind build in production -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordo: '#8B1E2D',
+                        'bordo-dark': '#6B1522',
+                        'bordo-light': '#A83245',
+                        dourado: '#D4AF37',
+                        limao: '#F4E04D',
+                        cobre: '#B87333',
+                        'off-white': '#FAF8F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-off-white text-gray-800 font-sans antialiased">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{% url 'core:home' %}" class="flex items-center gap-3">
+                    <img src="/static/logo/logo-horizontal.png" alt="Memphis Belle" class="h-14 w-auto">
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="{% url 'core:servicos' %}" class="text-gray-700 hover:text-bordo font-medium">Serviços</a>
+                    <a href="{% url 'core:agendar' %}" class="bg-bordo text-white px-6 py-2.5 rounded-full font-medium hover:bg-bordo-dark transition">Agendar</a>
+                </nav>
+                <div class="md:hidden">
+                    <button class="text-bordo">Menu</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bordo text-white mt-20">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <img src="/static/logo/logo-vertical.png" alt="Memphis Belle" class="h-24 w-auto bg-white rounded-lg p-2">
+                <div class="text-center md:text-left">
+                    <p class="font-script text-3xl mb-2">Esmalteria Memphis Belle</p>
+                    <p class="text-sm opacity-90">{{ BUSINESS_INSTAGRAM }}</p>
+                </div>
+                <div class="text-sm opacity-80">
+                    <p>© {% now "Y" %} Todos os direitos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
